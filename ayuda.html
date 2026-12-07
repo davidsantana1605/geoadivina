@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ayuda – GeoAdivina</title>
+<meta name="description" content="Cómo conseguir tu clave de Google Street View o tu token de Mapillary, modos de juego, puntuación, teclado y solución de problemas.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayuda – GeoAdivina">
+<meta property="og:description" content="Cómo conseguir tu clave de Google Street View o tu token de Mapillary, modos de juego, puntuación, teclado y solución de problemas.">
+<meta property="og:image" content="assets/icon.svg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/base.css">
+
+</head>
+<body data-page="ayuda">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="alert" class="sr-only" role="alert"></div>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34"> GeoAdivina</a>
+ <button class="nav-toggle" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+ <nav class="nav" id="nav" aria-label="Principal">
+  <a href="./" data-page="inicio">Inicio</a>
+  <a href="jugar.html" data-page="jugar">Jugar</a>
+  <a href="ayuda.html" data-page="ayuda">Ayuda</a>
+  <a href="acerca.html" data-page="acerca">Acerca de</a>
+  <span class="tools" role="group" aria-label="Opciones de accesibilidad">
+   <button type="button" data-pref="contrast" aria-pressed="false">Alto contraste</button>
+   <button type="button" data-pref="big" aria-pressed="false">Texto grande</button>
+  </span>
+ </nav>
+</div></header>
+
+<main id="main" class="page"><div class="wrap prose">
+ <h1>Ayuda</h1>
+ <ul class="toc">
+  <li><a href="#google">Google Street View</a></li><li><a href="#mapillary">Mapillary</a></li><li><a href="#modos">Modos y puntuación</a></li>
+  <li><a href="#teclado">Teclado y accesibilidad</a></li><li><a href="#problemas">Solución de problemas</a></li><li><a href="#desafios">Desafíos</a></li>
+ </ul>
+
+ <h2 id="google">Google Street View con tu clave</h2>
+ <p>GeoAdivina usa la API oficial de Google. Cada persona (o el grupo) emplea una clave propia; <strong>nada se envía a ningún servidor nuestro</strong>. Google exige una cuenta de facturación con tarjeta para emitir la clave, aunque ofrece uso mensual gratuito que suele cubrir a un grupo privado. Consulta los límites vigentes en la página de precios de Google Maps Platform y pon una alerta de presupuesto.</p>
+ <ol>
+  <li>Entra en <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, crea un proyecto y <strong>vincula una cuenta de facturación</strong>.</li>
+  <li>En «APIs y servicios → Biblioteca» habilita <strong>Maps Embed API</strong> (modo «Embed», la que Google documenta como sin costo y de uso ilimitado) y <strong>Street View Static API</strong> (solo sus metadatos, que sirven para comprobar cobertura). Para el modo «API JavaScript» habilita además <strong>Maps JavaScript API</strong>.</li>
+  <li>En «Credenciales» crea una <strong>clave de API</strong>.</li>
+  <li>Restríngela: <em>Restricciones de aplicaciones → Sitios web</em> y añade <code>https://TU-USUARIO.github.io/*</code>; <em>Restricciones de API</em> → solo las APIs que habilitaste arriba.</li>
+  <li>En <a href="jugar.html">Jugar → Claves y ajustes</a> pega la clave y pulsa <strong>Probar clave</strong>.</li>
+ </ol>
+ <p class="hint">Si cambias la clave después de haber iniciado una partida, recarga la página.</p>
+
+ <h2 id="mapillary">Mapillary (gratis)</h2>
+ <ol>
+  <li>Crea una cuenta en <a href="https://www.mapillary.com/" target="_blank" rel="noopener">mapillary.com</a>.</li>
+  <li>Abre el panel de <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">Developers</a> y registra una aplicación.</li>
+  <li>Copia el <strong>Client Token</strong> (empieza por <code>MLY|</code>) y pégalo en «Claves y ajustes».</li>
+ </ol>
+
+ <h2 id="modos">Modos y puntuación</h2>
+ <ul>
+  <li><strong>Con movimiento</strong>: puedes avanzar, girar y hacer zoom.</li>
+  <li><strong>Sin movimiento</strong>: giras y haces zoom, pero no avanzas.</li>
+  <li><strong>NMPZ</strong>: una vista fija, sin mover, girar ni zoom.</li>
+  <li><strong>Racha de países</strong>: sigues jugando mientras aciertes el país. No hay límite de rondas.</li>
+ </ul>
+ <p>Cada ronda da hasta <strong>5000 puntos</strong>. La puntuación decae exponencialmente con la distancia y se escala por zona: a la misma distancia, puntúas menos en España que en «Todo el mundo».</p>
+
+ <h2 id="teclado">Teclado y accesibilidad</h2>
+ <ul>
+  <li><kbd>Tab</kbd> recorre los controles. En el mapa: flechas para desplazar, <kbd>+</kbd>/<kbd>−</kbd> para zoom.</li>
+  <li><kbd>P</kbd> coloca el pin en el centro del mapa; <kbd>M</kbd> agranda o reduce el mapa; <kbd>Esc</kbd> lo reduce.</li>
+  <li>Bajo el mapa puedes <strong>escribir un lugar</strong> y se coloca el pin ahí, sin usar el ratón.</li>
+  <li>Los resultados se anuncian a lectores de pantalla con distancia, dirección cardinal y puntos.</li>
+  <li>En la cabecera: <strong>Alto contraste</strong> y <strong>Texto grande</strong>. Puedes jugar sin límite de tiempo.</li>
+ </ul>
+
+ <h2 id="problemas">Solución de problemas</h2>
+ <h3>La imagen se ve en negativo o aparece «For development purposes only»</h3>
+ <p>Es el modo degradado de Google: <strong>hay un problema con la clave o la facturación</strong>. El juego muestra el error exacto en pantalla; esta tabla explica los más comunes.</p>
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>Código</th><th>Qué significa</th><th>Solución</th></tr></thead>
+  <tbody><tr><td><code>BillingNotEnabledMapError</code></td><td>El proyecto no tiene la facturación activada.</td><td>Vincula una cuenta de facturación al proyecto (Facturación en Cloud Console).</td></tr><tr><td><code>ApiNotActivatedMapError</code></td><td>No está activada «Maps JavaScript API».</td><td>APIs y servicios → Biblioteca → Maps JavaScript API → Habilitar.</td></tr><tr><td><code>RefererNotAllowedMapError</code></td><td>La dirección del sitio no está en la restricción de la clave.</td><td>Añade <code>https://TU-USUARIO.github.io/*</code> en Restricciones de aplicaciones → Sitios web.</td></tr><tr><td><code>ApiTargetBlockedMapError</code></td><td>La clave no tiene permiso para esta API.</td><td>En Restricciones de API incluye «Maps JavaScript API».</td></tr><tr><td><code>InvalidKeyMapError</code></td><td>Google no reconoce la clave.</td><td>Copia la clave completa de nuevo.</td></tr><tr><td><code>ExpiredKeyMapError</code></td><td>Clave nueva todavía no activa, o expirada.</td><td>Espera unos minutos y recarga; si persiste, crea otra clave.</td></tr><tr><td><code>OverQuotaMapError</code></td><td>Se superó el límite de uso.</td><td>Espera al reinicio de cuota diaria o revisa los límites del proyecto.</td></tr></tbody>
+ </table></div>
+ <h3>Embed: el iframe muestra un error de Google</h3>
+ <p>El iframe no deja que el juego lea el error. Comprueba que <strong>Maps Embed API</strong> esté habilitada, que la clave la permita y que la restricción de sitios web incluya esta dirección. La modalidad Embed no admite el modo «sin movimiento»; usa «API JavaScript» para ese modo.</p>
+ <h3>Las fotos de Wikimedia tardan en cargar</h3>
+ <p>Son imágenes grandes; la partida continúa tras 8 segundos aunque la foto no haya terminado.</p>
+ <h3>Mapillary no encuentra lugares</h3>
+ <p>La cobertura es irregular. Desmarca «solo panorámicas 360°» o prueba otra zona.</p>
+
+ <h2 id="desafios">Desafíos con amigos</h2>
+ <p>Al terminar una partida pulsa «Copiar enlace del desafío». Quien lo abra jugará exactamente los mismos lugares. Si el desafío usa Google o Mapillary, cada jugador necesita su propia clave.</p>
+</div></main>
+<footer class="site-footer"><div class="wrap cols">
+ <div><strong>GeoAdivina</strong><br>Juego de geografía gratuito y de código abierto.<br>© <span data-year>2026</span> · Licencia MIT</div>
+ <nav aria-label="Pie de página"><ul>
+  <li><a href="jugar.html">Jugar</a></li><li><a href="ayuda.html">Ayuda y claves de API</a></li><li><a href="acerca.html">Acerca de, privacidad y créditos</a></li>
+ </ul></nav>
+ <p style="max-width:38ch;margin:0">Proyecto independiente. No está afiliado ni respaldado por GeoGuessr, Google ni Mapillary. Las marcas pertenecen a sus propietarios.</p>
+</div></footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

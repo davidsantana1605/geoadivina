@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GeoAdivina">
+  <rect width="128" height="128" rx="28" fill="#0d131b"/>
+  <circle cx="64" cy="62" r="42" fill="#1e5a8a"/>
+  <path d="M33 50c10-7 19-5 23 3s-2 14-10 16-14 9-10 17C25 79 23 61 33 50zM73 30c8 2 19 0 23 8s-6 11-12 13-6 11-14 9-7-15-3-21 2-9 6-9z" fill="#5fe08a"/>
+  <path d="M64 108c-9-16-16-26-16-35a16 16 0 1 1 32 0c0 9-7 19-16 35z" fill="#ffd23f" stroke="#0d131b" stroke-width="4"/>
+  <circle cx="64" cy="73" r="6" fill="#0d131b"/>
+</svg>

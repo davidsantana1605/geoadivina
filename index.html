@@ -5,527 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="darkreader-lock">
-<title>GeoAdivina – juego libre de geografía</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.css">
-<style>
-:root{--bg:#10151c;--panel:#1a222d;--panel2:#243040;--txt:#f2f5f8;--mut:#b6c2d0;--acc:#ffd23f;--acc-t:#1a1a1a;--ok:#5fe08a;--bad:#ff7b7b;--line:#4b5d73;font-size:100%}
-body.contrast{--bg:#000;--panel:#000;--panel2:#111;--txt:#fff;--mut:#fff;--line:#fff}
-body.big{font-size:125%}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Segoe UI,Arial,sans-serif;line-height:1.5;min-height:100vh}
-h1,h2,h3{line-height:1.2}
-a{color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:var(--acc-t);padding:.6rem 1rem;z-index:9999}
-.skip:focus{left:0}
-[hidden]{display:none!important}
-button,select,input{font:inherit}
-button{min-height:44px;padding:.5rem 1rem;border-radius:8px;border:2px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer}
-button:hover:not(:disabled){border-color:var(--acc)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.primary{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:700}
-select,input[type=text],input[type=password],input[type=search]{min-height:44px;padding:.4rem .6rem;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:var(--txt);width:100%}
-.wrap{max-width:860px;margin:0 auto;padding:1rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
-fieldset{border:1px solid var(--line);border-radius:8px;margin:.75rem 0;padding:.6rem .9rem}
-legend{padding:0 .4rem;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem}
-label{display:block}
-.opt{display:flex;gap:.5rem;align-items:flex-start;margin:.25rem 0}
-.opt input{width:1.2rem;height:1.2rem;margin-top:.3rem;flex:none}
-.hint{color:var(--mut);font-size:.9rem}
-.banner{border:2px solid var(--acc);border-radius:10px;padding:.75rem 1rem;margin:1rem 0}
-/* juego */
-#game{position:fixed;inset:0;background:#000}
-#view{position:absolute;inset:0}
-#mly{position:absolute;inset:0}
-#img{position:absolute;inset:0;overflow:auto;background:#000;display:flex;align-items:center;justify-content:center}
-#img img{max-width:100%;max-height:100%;object-fit:contain}
-#img.zoom img{max-width:none;max-height:none;width:200%}
-#img.zoom{display:block}
-#hud{position:absolute;top:0;left:0;right:0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.5rem;background:linear-gradient(#000c,#0000);z-index:500;pointer-events:none}
-#hud>*{pointer-events:auto}
-.pill{background:#000c;color:#fff;border:1px solid #fff6;border-radius:999px;padding:.25rem .8rem;font-weight:700}
-#loading{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:800;text-align:center;padding:1rem}
-#miniwrap{position:absolute;right:.75rem;bottom:.75rem;width:320px;max-width:calc(100vw - 1.5rem);z-index:600;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:.4rem}
-#miniwrap.big{width:min(760px,calc(100vw - 1.5rem))}
-#mini{height:200px;border-radius:8px}
-#miniwrap.big #mini,#miniwrap:hover #mini,#miniwrap:focus-within #mini{height:260px}
-#miniwrap.big #mini{height:min(60vh,520px)}
-#miniwrap:hover:not(.big),#miniwrap:focus-within:not(.big){width:440px}
-.mrow{display:flex;gap:.4rem;margin-top:.4rem;flex-wrap:wrap}
-.mrow button{flex:1 1 auto;min-height:40px;padding:.3rem .6rem}
-#place{display:flex;gap:.4rem;margin-top:.4rem}
-#place input{flex:1}
-#rmap{height:min(50vh,420px);border-radius:10px;margin:.75rem 0}
-table{border-collapse:collapse;width:100%}
-th,td{border-bottom:1px solid var(--line);padding:.4rem;text-align:left}
-.big-score{font-size:2.2rem;font-weight:800;color:var(--acc)}
-.leaflet-container{font:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>GeoAdivina – juego de geografía gratuito con Street View</title>
+<meta name="description" content="Adivina dónde estás en el mundo. Gratis, accesible, con Google Street View, Mapillary o fotos libres, modos de juego y desafíos con amigos.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="GeoAdivina – juego de geografía gratuito con Street View">
+<meta property="og:description" content="Adivina dónde estás en el mundo. Gratis, accesible, con Google Street View, Mapillary o fotos libres, modos de juego y desafíos con amigos.">
+<meta property="og:image" content="assets/icon.svg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/base.css">
+
 </head>
-<body>
+<body data-page="inicio">
 <a class="skip" href="#main">Saltar al contenido principal</a>
-<div id="live" class="sr" role="status" aria-live="polite"></div>
-<div id="alert" class="sr" role="alert"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="alert" class="sr-only" role="alert"></div>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34"> GeoAdivina</a>
+ <button class="nav-toggle" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+ <nav class="nav" id="nav" aria-label="Principal">
+  <a href="./" data-page="inicio">Inicio</a>
+  <a href="jugar.html" data-page="jugar">Jugar</a>
+  <a href="ayuda.html" data-page="ayuda">Ayuda</a>
+  <a href="acerca.html" data-page="acerca">Acerca de</a>
+  <span class="tools" role="group" aria-label="Opciones de accesibilidad">
+   <button type="button" data-pref="contrast" aria-pressed="false">Alto contraste</button>
+   <button type="button" data-pref="big" aria-pressed="false">Texto grande</button>
+  </span>
+ </nav>
+</div></header>
 
-<!-- MENÚ -->
-<main id="main" class="wrap">
- <section id="menu">
-  <h1>🌍 GeoAdivina</h1>
-  <p>Te dejamos en un lugar del mundo. Explora y adivina dónde estás colocando un pin en el mapa. Gratis, sin cuentas ni suscripciones.</p>
-
-  <div id="challengeBanner" class="banner" hidden>
-   <strong>Te han enviado un desafío.</strong> Jugarás los mismos lugares que tu amigo/a.
-   <div style="margin-top:.5rem"><button class="primary" id="btnChallenge">Aceptar desafío</button></div>
-  </div>
-
-  <form id="cfgForm" class="card" aria-labelledby="cfgTitle">
-   <h2 id="cfgTitle">Configurar partida</h2>
-   <div class="grid">
-    <label>Zona del mundo
-     <select id="region">
-      <option value="mundo">Todo el mundo</option><option value="eu">Europa</option><option value="es">España</option>
-      <option value="na">Norteamérica y Centroamérica</option><option value="sa">Sudamérica</option>
-      <option value="as">Asia</option><option value="af">África</option><option value="oc">Oceanía</option>
-     </select></label>
-    <label>Rondas
-     <select id="rounds"><option>3</option><option selected>5</option><option>10</option></select></label>
-    <label>Tiempo por ronda
-     <select id="time"><option value="0">Sin límite</option><option value="30">30 s</option><option value="60">1 min</option><option value="120" selected>2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
+<main id="main">
+ <section class="hero"><div class="wrap">
+  <div>
+   <h1>Te dejamos en cualquier parte del mundo. <span style="color:var(--accent)">¿Sabes dónde estás?</span></h1>
+   <p class="lead">Explora la calle, busca pistas y marca tu respuesta en el mapa. Gratis, sin cuentas y pensado para que todos puedan jugar.</p>
+   <div class="cta">
+    <a class="btn primary big-btn" href="jugar.html">▶ Jugar ahora</a>
+    <a class="btn big-btn" href="ayuda.html">Configurar Street View</a>
    </div>
-   <fieldset><legend>Modo de juego</legend>
-    <label class="opt"><input type="radio" name="mode" value="move" checked><span><b>Con movimiento</b> – puedes avanzar, girar y hacer zoom.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="nomove"><span><b>Sin movimiento</b> – solo giras y haces zoom.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="nmpz"><span><b>Sin mover, girar ni zoom (NMPZ)</b> – solo una imagen fija.</span></label>
-    <label class="opt"><input type="radio" name="mode" value="streak"><span><b>Racha de países</b> – sin límite de rondas; sigues mientras aciertes el país.</span></label>
-   </fieldset>
-   <fieldset><legend>Fuente de imágenes</legend>
-    <label class="opt"><input type="radio" name="prov" value="auto" checked><span><b>Automática</b> – Google Street View si hay clave; si no Mapillary; si no, fotos de Wikimedia Commons.</span></label>
-    <label class="opt"><input type="radio" name="prov" value="g"><span>Solo Google Street View (tu propia clave de API)</span></label>
-    <label class="opt"><input type="radio" name="prov" value="m"><span>Solo Mapillary (calle, 360°)</span></label>
-    <label class="opt"><input type="radio" name="prov" value="c"><span>Solo Wikimedia Commons (fotos, sin clave)</span></label>
-    <label class="opt"><input type="checkbox" id="pano" checked><span>Mapillary: solo panorámicas 360°</span></label>
-   </fieldset>
-   <button class="primary" type="submit">▶ Empezar partida</button>
-  </form>
-
-  <details class="card">
-   <summary><b>Google Street View con tu propia clave (la mejor cobertura)</b></summary>
-   <p>Usa la API oficial de Google, así que cada persona (o el grupo) usa una clave propia. Para un grupo privado pequeño, el uso mensual gratuito de Google suele cubrirlo, pero <b>Google exige una cuenta de facturación con tarjeta</b> para emitir la clave; fija un presupuesto/alerta en la consola.</p>
-   <ol>
-    <li>En <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> crea un proyecto y vincula una cuenta de facturación.</li>
-    <li>Activa <b>Maps JavaScript API</b> en «APIs y servicios».</li>
-    <li>Crea una <b>clave de API</b> y restrínge­la por «referentes HTTP» a la dirección donde alojes el juego (así nadie más puede usarla).</li>
-    <li>Pégala aquí. Se guarda solo en este navegador.</li>
-   </ol>
-   <label>Clave de Google Maps <input type="password" id="gkey" autocomplete="off" placeholder="AIza..."></label>
-   <p class="hint" id="gkeyMsg"></p>
-  </details>
-
-  <details class="card">
-   <summary><b>Imágenes de calle gratis (Mapillary) – opcional pero recomendado</b></summary>
-   <p>Sin clave el juego funciona con fotos de Wikimedia Commons. Para tener vistas de calle de 360° con movimiento:</p>
-   <ol>
-    <li>Crea una cuenta gratuita en <a href="https://www.mapillary.com/app/?login=true" target="_blank" rel="noopener">mapillary.com</a>.</li>
-    <li>Ve a <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">Developers</a> → «Register application» (nombre cualquiera, sin pago).</li>
-    <li>Copia el <b>Client Token</b> (empieza por <code>MLY|</code>) y pégalo aquí. Se guarda solo en tu navegador.</li>
-   </ol>
-   <label>Token de Mapillary <input type="password" id="token" autocomplete="off" placeholder="MLY|..."></label>
-   <p class="hint" id="tokenMsg"></p>
-  </details>
-
-  <details class="card">
-   <summary><b>Accesibilidad y ayuda</b></summary>
-   <label class="opt"><input type="checkbox" id="optContrast"><span>Alto contraste</span></label>
-   <label class="opt"><input type="checkbox" id="optBig"><span>Texto grande</span></label>
-   <label class="opt"><input type="checkbox" id="optFix"><span>Corregir colores invertidos en Street View (actívalo solo si ves la imagen en negativo)</span></label>
-   <h3>Teclado</h3>
-   <ul>
-    <li><b>Tab</b>: moverte entre controles. En el mapa, flechas para desplazar y <b>+ / −</b> para zoom.</li>
-    <li><b>P</b>: coloca el pin en el centro del mapa visible. <b>Intro</b> sobre el botón «Confirmar» envía la respuesta.</li>
-    <li><b>M</b>: agranda o reduce el mapa. <b>Escape</b>: reduce el mapa.</li>
-    <li>También puedes <b>escribir un lugar</b> (por ejemplo «Lima») bajo el mapa y se colocará el pin ahí.</li>
-    <li>En el visor 360°: flechas para girar, <b>Intro</b>/flechas arriba para avanzar (si el modo lo permite).</li>
-   </ul>
-   <p class="hint">Los resultados se leen en voz alta con lector de pantalla: distancia, dirección y puntos. Puedes jugar sin límite de tiempo.</p>
-  </details>
-  <p class="hint">Proyecto independiente, sin relación con GeoGuessr. Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>; imágenes de <a href="https://www.mapillary.com" target="_blank" rel="noopener">Mapillary</a> (CC BY-SA) y <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>; geocodificación de Nominatim; mapa con Leaflet.</p>
- </section>
-
- <!-- RESULTADO -->
- <section id="result" hidden>
-  <h2 id="rh" tabindex="-1">Resultado</h2>
-  <p class="big-score" id="rscore"></p>
-  <p id="rtext"></p>
-  <div id="rmap" role="img" aria-label="Mapa con tu respuesta y el lugar real"></div>
-  <button class="primary" id="btnNext">Siguiente ▶</button>
- </section>
-
- <!-- FINAL -->
- <section id="final" hidden>
-  <h2 id="fh" tabindex="-1">Partida terminada</h2>
-  <p class="big-score" id="ftotal"></p>
-  <p id="fbest" class="hint"></p>
-  <table><caption class="sr">Resumen por rondas</caption><thead><tr><th>Ronda</th><th>Distancia</th><th>Puntos</th></tr></thead><tbody id="ftable"></tbody></table>
-  <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-   <button class="primary" id="btnAgain">Jugar otra vez</button>
-   <button id="btnShare">🔗 Copiar enlace del desafío</button>
-   <button id="btnMenu">Menú</button>
   </div>
-  <p class="hint" id="shareMsg" role="status"></p>
- </section>
+  <img class="hero-art" src="assets/icon.svg" alt="" width="380" height="380">
+ </div></section>
+
+ <section class="section"><div class="wrap">
+  <h2>Cómo se juega</h2>
+  <ol class="steps">
+   <li><h3>Mira alrededor</h3><p>Giras, haces zoom y, según el modo, avanzas por la calle buscando señales, idioma, vegetación o arquitectura.</p></li>
+   <li><h3>Marca tu respuesta</h3><p>Coloca un pin en el minimapa, escribe un lugar o usa el teclado para fijarlo en el centro del mapa.</p></li>
+   <li><h3>Suma puntos</h3><p>Hasta 5000 por ronda según lo cerca que estés. Al terminar ves la distancia, la dirección y el lugar real.</p></li>
+  </ol>
+ </div></section>
+
+ <section class="section alt"><div class="wrap">
+  <h2>Todo lo que incluye</h2>
+  <div class="grid">
+   <article class="card feature"><div class="ico" aria-hidden="true">🛣️</div><h3>Tres fuentes de imágenes</h3><p>Google Street View con tu propia clave, Mapillary con token gratuito, o fotos libres de Wikimedia Commons sin ninguna clave.</p></article>
+   <article class="card feature"><div class="ico" aria-hidden="true">🎮</div><h3>Cuatro modos</h3><p>Con movimiento, sin movimiento, sin mover/girar/zoom (NMPZ) y racha de países.</p></article>
+   <article class="card feature"><div class="ico" aria-hidden="true">🌍</div><h3>Ocho zonas</h3><p>Mundo, Europa, España, Norteamérica, Sudamérica, Asia, África y Oceanía, con puntuación ajustada a cada tamaño.</p></article>
+   <article class="card feature"><div class="ico" aria-hidden="true">🔗</div><h3>Desafíos con amigos</h3><p>Comparte un enlace y tus amigos juegan exactamente los mismos lugares para comparar resultados.</p></article>
+   <article class="card feature"><div class="ico" aria-hidden="true">♿</div><h3>Accesible de verdad</h3><p>Juego completo con teclado, anuncios para lector de pantalla, alto contraste, texto grande y partidas sin límite de tiempo.</p></article>
+   <article class="card feature"><div class="ico" aria-hidden="true">🔒</div><h3>Privado</h3><p>Sin cuentas ni seguimiento. Tus claves y récords se guardan solo en tu navegador. Funciona como app instalable.</p></article>
+  </div>
+ </div></section>
+
+ <section class="section"><div class="wrap">
+  <h2>¿Cuánto cuesta?</h2>
+  <p class="muted" style="max-width:70ch">GeoAdivina es gratuito. Lo que puede tener costo es la fuente de imágenes que elijas, porque cada proveedor tiene sus propias condiciones:</p>
+  <div style="overflow-x:auto"><table>
+   <thead><tr><th>Fuente</th><th>Calidad</th><th>Requisitos</th></tr></thead>
+   <tbody>
+    <tr><td>Google Street View</td><td>Mejor cobertura, navegación completa</td><td>Clave de API propia. Google exige cuenta de facturación; tiene uso mensual gratuito.</td></tr>
+    <tr><td>Mapillary</td><td>Navegación entre calles, cobertura irregular</td><td>Token gratuito.</td></tr>
+    <tr><td>Wikimedia Commons</td><td>Fotos fijas, sin movimiento</td><td>Ninguno.</td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:1.5rem"><a class="btn primary" href="jugar.html">Empezar a jugar</a></p>
+ </div></section>
 </main>
-
-<!-- JUEGO -->
-<section id="game" hidden aria-label="Partida">
- <div id="view">
-  <div id="mly" hidden></div>
-  <div id="gsv" hidden style="position:absolute;inset:0"></div>
-  <div id="gblock" hidden style="position:absolute;inset:0;z-index:400"></div>
-  <div id="img" hidden><img id="photo" alt="Foto del lugar que debes adivinar. No incluye texto de ubicación."></div>
- </div>
- <div id="hud">
-  <span class="pill" id="hRound"></span><span class="pill" id="hTime"></span><span class="pill" id="hScore"></span>
-  <button id="btnZoom" hidden aria-pressed="false">🔍 Ampliar foto</button>
-  <button id="btnQuit">✕ Salir</button>
- </div>
- <div id="miniwrap">
-  <div id="mini" aria-label="Mapa para colocar tu respuesta. Flechas para desplazar, más y menos para zoom."></div>
-  <div id="place"><input type="search" id="placeIn" placeholder="Escribe un lugar…" aria-label="Buscar lugar para colocar el pin"><button id="btnPlace">Ir</button></div>
-  <div class="mrow">
-   <button id="btnCenter" title="Atajo: P">📍 Pin en el centro</button>
-   <button id="btnBig" aria-expanded="false" title="Atajo: M">⤢ Agrandar</button>
-  </div>
-  <div class="mrow"><button class="primary" id="btnGuess" disabled>Confirmar respuesta</button></div>
- </div>
- <div id="loading" role="status"><p id="loadMsg" style="font-size:1.2rem">Buscando un lugar…</p><button id="btnCancel">Cancelar</button></div>
-</section>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js"></script>
-<script>
-"use strict";
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const say=t=>{const l=$('#live');l.textContent='';setTimeout(()=>l.textContent=t,60)};
-const LS={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-
-/* ---------- datos ---------- */
-const REG={
- mundo:{c:[20,0],z:2,scale:14916.862},eu:{c:[52,12],z:4,scale:4500},es:{c:[39.8,-3.5],z:5,scale:1000},
- na:{c:[30,-95],z:3,scale:7500},sa:{c:[-17,-60],z:3,scale:7500},as:{c:[30,90],z:3,scale:9000},
- af:{c:[2,20],z:3,scale:8000},oc:{c:[-28,150],z:3,scale:6500}};
-const C=`Londres,51.5,-0.12,eu;París,48.85,2.35,eu;Berlín,52.52,13.4,eu;Roma,41.9,12.5,eu;Ámsterdam,52.37,4.9,eu;Viena,48.2,16.37,eu;Praga,50.08,14.43,eu;Varsovia,52.23,21,eu;Budapest,47.5,19.04,eu;Estocolmo,59.33,18.07,eu;Oslo,59.9,10.75,eu;Helsinki,60.17,24.94,eu;Copenhague,55.68,12.57,eu;Dublín,53.35,-6.26,eu;Lisboa,38.72,-9.14,eu;Atenas,37.98,23.73,eu;Estambul,41,28.98,eu;Bucarest,44.43,26.1,eu;Sofía,42.7,23.32,eu;Belgrado,44.8,20.46,eu;Zagreb,45.8,15.98,eu;Zúrich,47.37,8.54,eu;Bruselas,50.85,4.35,eu;Milán,45.46,9.19,eu;Edimburgo,55.95,-3.19,eu;Reikiavik,64.15,-21.94,eu;Kiev,50.45,30.52,eu;Vilna,54.69,25.28,eu;Tallin,59.44,24.75,eu;Riga,56.95,24.1,eu;Marsella,43.3,5.37,eu;Lyon,45.76,4.83,eu;Múnich,48.14,11.58,eu;Oporto,41.15,-8.61,eu;Nápoles,40.85,14.27,eu;`+
-`Madrid,40.42,-3.7,es;Barcelona,41.39,2.17,es;Valencia,39.47,-0.38,es;Sevilla,37.39,-5.98,es;Bilbao,43.26,-2.93,es;Zaragoza,41.65,-0.88,es;Málaga,36.72,-4.42,es;Santiago de Compostela,42.88,-8.54,es;Valladolid,41.65,-4.72,es;Palma,39.57,2.65,es;Las Palmas,28.12,-15.43,es;Murcia,37.98,-1.13,es;Granada,37.18,-3.6,es;Oviedo,43.36,-5.85,es;Pamplona,42.82,-1.64,es;Badajoz,38.88,-6.97,es;`+
-`Nueva York,40.71,-74,na;Los Ángeles,34.05,-118.24,na;Chicago,41.88,-87.63,na;Houston,29.76,-95.37,na;Denver,39.74,-104.99,na;Seattle,47.6,-122.33,na;Miami,25.76,-80.19,na;Atlanta,33.75,-84.39,na;Toronto,43.65,-79.38,na;Vancouver,49.28,-123.12,na;Montreal,45.5,-73.57,na;Ciudad de México,19.43,-99.13,na;Guadalajara,20.67,-103.35,na;Monterrey,25.67,-100.31,na;Mérida,20.97,-89.62,na;Guatemala,14.63,-90.51,na;San José,9.93,-84.08,na;Panamá,8.98,-79.52,na;La Habana,23.13,-82.38,na;Santo Domingo,18.49,-69.93,na;Anchorage,61.2,-149.9,na;Phoenix,33.45,-112.07,na;Boston,42.36,-71.06,na;Edmonton,53.55,-113.49,na;Winnipeg,49.9,-97.14,na;`+
-`Buenos Aires,-34.6,-58.38,sa;Córdoba,-31.42,-64.18,sa;Santiago de Chile,-33.45,-70.67,sa;Lima,-12.05,-77.04,sa;Bogotá,4.71,-74.07,sa;Medellín,6.24,-75.58,sa;Quito,-0.18,-78.47,sa;Caracas,10.5,-66.9,sa;La Paz,-16.5,-68.15,sa;Montevideo,-34.9,-56.16,sa;Asunción,-25.26,-57.58,sa;São Paulo,-23.55,-46.63,sa;Río de Janeiro,-22.9,-43.17,sa;Brasilia,-15.79,-47.88,sa;Salvador,-12.97,-38.5,sa;Manaos,-3.12,-60.02,sa;Cusco,-13.53,-71.97,sa;Punta Arenas,-53.16,-70.91,sa;Mendoza,-32.89,-68.84,sa;Santa Cruz,-17.78,-63.18,sa;Recife,-8.05,-34.88,sa;`+
-`Tokio,35.68,139.69,as;Osaka,34.69,135.5,as;Seúl,37.57,126.98,as;Pekín,39.9,116.4,as;Shanghái,31.23,121.47,as;Hong Kong,22.32,114.17,as;Taipéi,25.03,121.56,as;Bangkok,13.75,100.5,as;Hanói,21.03,105.85,as;Ho Chi Minh,10.82,106.63,as;Singapur,1.35,103.82,as;Kuala Lumpur,3.14,101.69,as;Yakarta,-6.2,106.85,as;Manila,14.6,120.98,as;Bombay,19.08,72.88,as;Delhi,28.61,77.21,as;Bangalore,12.97,77.59,as;Katmandú,27.7,85.32,as;Colombo,6.93,79.86,as;Dubái,25.2,55.27,as;Tel Aviv,32.08,34.78,as;Ankara,39.93,32.86,as;Tiflis,41.72,44.8,as;Almaty,43.24,76.95,as;Ulán Bator,47.92,106.92,as;Novosibirsk,55.03,82.92,as;Moscú,55.76,37.62,as;Vladivostok,43.12,131.9,as;Bali,-8.65,115.2,as;`+
-`El Cairo,30.04,31.24,af;Casablanca,33.57,-7.59,af;Lagos,6.52,3.38,af;Nairobi,-1.29,36.82,af;Johannesburgo,-26.2,28.05,af;Ciudad del Cabo,-33.92,18.42,af;Accra,5.6,-0.19,af;Dakar,14.72,-17.47,af;Addis Abeba,9.03,38.74,af;Dar es Salaam,-6.79,39.21,af;Kampala,0.35,32.58,af;Túnez,36.8,10.18,af;Windhoek,-22.56,17.08,af;Gaborone,-24.65,25.9,af;Maputo,-25.97,32.57,af;Antananarivo,-18.88,47.51,af;Kinshasa,-4.44,15.27,af;Luanda,-8.84,13.23,af;`+
-`Sídney,-33.87,151.2,oc;Melbourne,-37.81,144.96,oc;Brisbane,-27.47,153.03,oc;Perth,-31.95,115.86,oc;Adelaida,-34.93,138.6,oc;Darwin,-12.46,130.84,oc;Auckland,-36.85,174.76,oc;Wellington,-41.29,174.78,oc;Christchurch,-43.53,172.64,oc;Hobart,-42.88,147.33,oc;Suva,-18.14,178.44,oc`;
-const CITIES=C.split(';').map(s=>{const a=s.split(',');return{n:a[0],lat:+a[1],lon:+a[2],r:a[3]}});
-const pool=r=>r==='mundo'?CITIES:r==='eu'?CITIES.filter(c=>c.r==='eu'||c.r==='es'):CITIES.filter(c=>c.r===r);
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
-
-/* ---------- utilidades ---------- */
-const R=6371.0088;
-function dist(a,b,c,d){const t=x=>x*Math.PI/180,dLa=t(c-a),dLo=t(d-b);const h=Math.sin(dLa/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function bearing(a,b,c,d){const t=x=>x*Math.PI/180,y=Math.sin(t(d-b))*Math.cos(t(c)),x=Math.cos(t(a))*Math.sin(t(c))-Math.sin(t(a))*Math.cos(t(c))*Math.cos(t(d-b));const g=(Math.atan2(y,x)*180/Math.PI+360)%360;return['norte','noreste','este','sureste','sur','suroeste','oeste','noroeste'][Math.round(g/45)%8]}
-function score(km,region){if(km<0.05)return 5000;return Math.round(5000*Math.exp(-10*km/REG[region].scale))}
-const fmtKm=k=>k<1?Math.round(k*1000)+' m':k<100?k.toFixed(1).replace('.',',')+' km':Math.round(k).toLocaleString('es')+' km';
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function jget(url,ms=12000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
-let lastNom=0;
-async function nominatim(path){const w=lastNom+1100-Date.now();if(w>0)await sleep(w);lastNom=Date.now();return jget('https://nominatim.openstreetmap.org/'+path+(path.includes('?')?'&':'?')+'format=jsonv2&accept-language=es')}
-async function revGeo(lat,lon,zoom=8){try{const j=await nominatim(`reverse?lat=${lat}&lon=${lon}&zoom=${zoom}`);return{name:j.display_name||null,cc:j.address&&j.address.country_code,country:j.address&&j.address.country}}catch{return{}}}
-
-/* ---------- proveedores de imágenes ---------- */
-const token=()=>$('#token').value.trim();
-async function findMapillary(city,pano){
- for(let k=0;k<4;k++){
-  const la=city.lat+(Math.random()-.5)*.3, lo=city.lon+(Math.random()-.5)*.3, h=.04;
-  const u=`https://graph.mapillary.com/images?access_token=${encodeURIComponent(token())}&fields=id,computed_geometry,is_pano&bbox=${lo-h},${la-h},${lo+h},${la+h}&limit=200`;
-  const j=await jget(u);
-  let d=(j.data||[]).filter(x=>x.computed_geometry);
-  if(pano)d=d.filter(x=>x.is_pano);
-  if(d.length){const x=rnd(d),[ln,lt]=x.computed_geometry.coordinates;return{p:'m',id:x.id,lat:lt,lon:ln}}
- }
- return null;
-}
-async function findCommons(city){
- for(let k=0;k<4;k++){
-  const la=city.lat+(Math.random()-.5)*.4, lo=city.lon+(Math.random()-.5)*.4;
-  const u=`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggscoord=${la}|${lo}&ggsradius=10000&ggslimit=60&ggsnamespace=6&prop=imageinfo|coordinates&colimit=60&iiprop=url|size|mime&iiurlwidth=1280`;
-  const j=await jget(u);
-  const pages=Object.values((j.query&&j.query.pages)||{}).filter(p=>p.imageinfo&&p.coordinates&&p.imageinfo[0].mime==='image/jpeg'&&p.imageinfo[0].width>=1200&&p.imageinfo[0].width>=p.imageinfo[0].height);
-  if(pages.length){const p=rnd(pages);return{p:'c',id:p.imageinfo[0].thumburl,lat:p.coordinates[0].lat,lon:p.coordinates[0].lon}}
- }
- return null;
-}
-const gkey=()=>$('#gkey').value.trim();
-let gLoad=null;
-function loadGoogle(){
- if(window.google&&google.maps&&google.maps.StreetViewService)return Promise.resolve();
- if(gLoad)return gLoad;
- gLoad=new Promise((res,rej)=>{
-  window.gm_authFailure=()=>{const m='Google rechazó la clave: revisa que «Maps JavaScript API» esté activada, la facturación vinculada y la restricción de referente.';$('#gkeyMsg').textContent=m;$('#alert').textContent=m;gLoad=null;rej(new Error(m))};
-  window.__gready=()=>res();
-  const s=document.createElement('script');
-  s.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(gkey())}&v=weekly&language=es&callback=__gready`;
-  s.async=true;s.onerror=()=>{gLoad=null;rej(new Error('No se pudo cargar Google Maps.'))};
-  document.head.appendChild(s);
- });
- return gLoad;
-}
-async function findGoogle(city){
- await loadGoogle();
- const sv=new google.maps.StreetViewService();
- for(let k=0;k<4;k++){
-  const la=city.lat+(Math.random()-.5)*.3, lo=city.lon+(Math.random()-.5)*.3;
-  try{
-   const r=await sv.getPanorama({location:{lat:la,lng:lo},radius:5000,preference:google.maps.StreetViewPreference.NEAREST,source:google.maps.StreetViewSource.OUTDOOR});
-   const d=r.data;
-   if(d&&d.location&&d.location.pano&&/Google/i.test(d.copyright||'Google')){const ll=d.location.latLng;return{p:'g',id:d.location.pano,lat:ll.lat(),lon:ll.lng()}}
-  }catch(e){}
- }
- return null;
-}
-async function findLocation(cfg){
- const prov=cfg.prov==='auto'?(gkey()?'g':token()?'m':'c'):cfg.prov;
- const cities=pool(cfg.region);
- for(let i=0;i<14;i++){
-  const city=rnd(cities);
-  try{const l=prov==='g'?await findGoogle(city):prov==='m'?await findMapillary(city,cfg.pano):await findCommons(city);if(l)return l}
-  catch(e){if(prov==='g')throw e;if(prov==='m'&&/40[13]/.test(e.message))throw new Error('El token de Mapillary no es válido.')}
- }
- throw new Error('No se encontraron imágenes. Revisa tu conexión o prueba otra zona/fuente.');
-}
-
-/* ---------- estado ---------- */
-const S={cfg:null,locs:[],pend:{},i:0,scores:[],kms:[],guess:null,timer:null,end:0,viewer:null,streak:0,busy:false,challenge:false,over:false};
-function show(id){['#main','#game'].forEach(x=>$(x).hidden=(x!==(id==='game'?'#game':'#main')));if(id!=='game')['#menu','#result','#final'].forEach(x=>$(x).hidden=(x!=='#'+id))}
-
-/* ---------- mapa de respuesta ---------- */
-let mini,miniMarker;
-function initMini(){
- if(mini)return;
- mini=L.map('mini',{worldCopyJump:true,minZoom:1,zoomControl:true}).setView([20,0],2);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(mini);
- mini.on('click',e=>setGuess(e.latlng));
-}
-function setGuess(ll){
- S.guess={lat:ll.lat,lon:((ll.lng+540)%360)-180};
- if(miniMarker)miniMarker.setLatLng(ll);else miniMarker=L.marker(ll,{keyboard:false}).addTo(mini);
- $('#btnGuess').disabled=false;
- say(`Pin colocado en latitud ${ll.lat.toFixed(1)}, longitud ${ll.lng.toFixed(1)}. Pulsa Confirmar respuesta.`);
-}
-function resetMini(){
- initMini();
- if(miniMarker){mini.removeLayer(miniMarker);miniMarker=null}
- S.guess=null;$('#btnGuess').disabled=true;
- const r=REG[S.cfg.region];mini.setView(r.c,Math.max(1,r.z-1));
- setTimeout(()=>mini.invalidateSize(),50);
-}
-function bigMap(on){
- const w=$('#miniwrap');w.classList.toggle('big',on);$('#btnBig').setAttribute('aria-expanded',on);$('#btnBig').textContent=on?'⤡ Reducir':'⤢ Agrandar';
- setTimeout(()=>mini&&mini.invalidateSize(),250);
-}
-$('#btnBig').onclick=()=>bigMap(!$('#miniwrap').classList.contains('big'));
-$('#btnCenter').onclick=()=>setGuess(mini.getCenter());
-$('#btnPlace').onclick=placeSearch;
-$('#placeIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();placeSearch()}});
-async function placeSearch(){
- const q=$('#placeIn').value.trim();if(!q)return;
- say('Buscando '+q);
- try{const j=await nominatim('search?limit=1&q='+encodeURIComponent(q));
-  if(!j.length){say('No se encontró ese lugar.');return}
-  const ll=L.latLng(+j[0].lat,+j[0].lon);setGuess(ll);mini.setView(ll,Math.max(mini.getZoom(),5));
- }catch{say('Error al buscar el lugar.')}
-}
-document.addEventListener('keydown',e=>{
- if($('#game').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
- if(e.key==='p'||e.key==='P'){e.preventDefault();$('#btnCenter').click()}
- else if(e.key==='m'||e.key==='M'){e.preventDefault();$('#btnBig').click()}
- else if(e.key==='Escape')bigMap(false);
-});
-
-/* ---------- partida ---------- */
-function readCfg(){
- const f=$('#cfgForm');
- return{region:$('#region').value,rounds:+$('#rounds').value,time:+$('#time').value,mode:f.mode.value,prov:f.prov.value,pano:$('#pano').checked};
-}
-$('#cfgForm').addEventListener('submit',e=>{e.preventDefault();startGame(readCfg())});
-function startGame(cfg,pre){
- if(cfg.prov==='g'&&!gkey()&&!pre){$('#alert').textContent='Para usar Google Street View pega tu clave de API.';$('#gkeyMsg').textContent='Falta la clave de Google Maps.';return}
- if(cfg.prov==='m'&&!token()&&!pre){$('#alert').textContent='Para usar solo Mapillary necesitas pegar tu token.';$('#tokenMsg').textContent='Falta el token de Mapillary.';return}
- Object.assign(S,{cfg,locs:pre?pre.slice():[],pend:{},i:0,scores:[],kms:[],streak:0,over:false,challenge:!!pre});
- if(cfg.mode==='streak')cfg.rounds=999;
- S.total=pre?pre.length:cfg.rounds;
- show('game');initMini();bigMap(false);
- loadRound();
-}
-function getLoc(i){
- if(S.locs[i])return Promise.resolve(S.locs[i]);
- if(!S.pend[i])S.pend[i]=findLocation(S.cfg).then(l=>{S.locs[i]=l;return l}).catch(e=>{delete S.pend[i];throw e});
- return S.pend[i];
-}
-async function loadRound(){
- clearInterval(S.timer);
- $('#loading').hidden=false;$('#loadMsg').textContent=`Buscando lugar ${S.i+1}…`;
- let loc;
- try{loc=await getLoc(S.i)}catch(e){$('#loadMsg').textContent=e.message;$('#alert').textContent=e.message;return}
- if(S.over)return;
- await displayLoc(loc);
- $('#loading').hidden=true;
- $('#hRound').textContent=S.cfg.mode==='streak'?`Racha ${S.streak}`:`Ronda ${S.i+1}/${S.total}`;
- $('#hScore').textContent=`${S.scores.reduce((a,b)=>a+b,0)} pts`;
- resetMini();
- startTimer();
- say(`${$('#hRound').textContent}. ${S.cfg.time?'Tienes '+S.cfg.time+' segundos.':'Sin límite de tiempo.'}`);
- if(!S.challenge&&(S.cfg.mode==='streak'||S.i+1<S.total))getLoc(S.i+1).catch(()=>{});
-}
-async function displayLoc(loc){
- const m=loc.p==='m',g=loc.p==='g';
- $('#gsv').hidden=!g;$('#gblock').hidden=!(g&&S.cfg.mode==='nmpz');
- if(g){
-  $('#mly').hidden=true;$('#img').hidden=true;$('#btnZoom').hidden=true;
-  const mv=S.cfg.mode==='move',fx=S.cfg.mode==='nmpz';
-  const opt={pano:loc.id,pov:{heading:Math.random()*360,pitch:0},zoom:1,addressControl:false,fullscreenControl:false,motionTracking:false,motionTrackingControl:false,showRoadLabels:false,enableCloseButton:false,linksControl:mv,clickToGo:mv,zoomControl:!fx,panControl:!fx,scrollwheel:!fx,disableDoubleClickZoom:fx,keyboardShortcuts:!fx};
-  if(!S.gpano)S.gpano=new google.maps.StreetViewPanorama($('#gsv'),opt);else{S.gpano.setOptions(opt);S.gpano.setPano(loc.id)}
-  return;
- }
- $('#mly').hidden=!m;$('#img').hidden=m;$('#btnZoom').hidden=m;
- if(!m){$('#img').classList.remove('zoom');$('#btnZoom').setAttribute('aria-pressed','false');$('#photo').src=loc.id;
-  await new Promise(r=>{const i=$("#photo");i.onload=i.onerror=r;setTimeout(r,8000)});return}
- const tk=token();
- if(!S.viewer){
-  try{S.viewer=new mapillary.Viewer({accessToken:tk,container:'mly',imageId:loc.id,component:{cover:false}})}
-  catch(e){throw new Error('No se pudo iniciar el visor de Mapillary.')}
-  window.addEventListener('resize',()=>S.viewer&&S.viewer.resize());
- }else{try{await S.viewer.moveTo(loc.id)}catch{}}
- try{
-  const mv=S.cfg.mode==='move',fx=S.cfg.mode==='nmpz';
-  ['direction','sequence'].forEach(c=>mv?S.viewer.activateComponent(c):S.viewer.deactivateComponent(c));
-  ['pointer','keyboard','zoom'].forEach(c=>fx?S.viewer.deactivateComponent(c):S.viewer.activateComponent(c));
-  S.viewer.resize();
- }catch{}
-}
-$('#btnZoom').onclick=()=>{const z=$('#img').classList.toggle('zoom');$('#btnZoom').setAttribute('aria-pressed',z);$('#btnZoom').textContent=z?'🔍 Reducir foto':'🔍 Ampliar foto'};
-function startTimer(){
- const t=S.cfg.time;
- if(!t||S.cfg.mode==='streak'&&!t){$('#hTime').textContent='⏱ ∞';return}
- S.end=Date.now()+t*1000;let last=-1;
- const tick=()=>{const left=Math.max(0,Math.ceil((S.end-Date.now())/1000));
-  $('#hTime').textContent=`⏱ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
-  if(left!==last){if(left===30||left===10||left===5)say(left+' segundos');last=left}
-  if(left<=0){clearInterval(S.timer);submitGuess(true)}};
- tick();S.timer=setInterval(tick,250);
-}
-$('#btnGuess').onclick=()=>submitGuess(false);
-$('#btnQuit').onclick=()=>{if(confirm('¿Salir de la partida?')){S.over=true;clearInterval(S.timer);show('menu')}};
-$('#btnCancel').onclick=()=>{S.over=true;show('menu')};
-
-let rmap,rlayer;
-async function submitGuess(auto){
- if(S.busy||S.over)return;S.busy=true;clearInterval(S.timer);
- const loc=S.locs[S.i],g=S.guess;
- let km=null,pts=0;
- if(g){km=dist(g.lat,g.lon,loc.lat,loc.lon);pts=S.cfg.mode==='streak'?0:score(km,S.cfg.region)}
- S.scores.push(pts);S.kms.push(km);
- show('result');
- $('#rh').textContent=`Ronda ${S.i+1}`;
- $('#rscore').textContent=S.cfg.mode==='streak'?'':`+${pts} puntos`;
- let txt=g?`Estabas a ${fmtKm(km)} del lugar real. Tu pin estaba al ${bearing(loc.lat,loc.lon,g.lat,g.lon)} del lugar correcto.`:(auto?'Se acabó el tiempo y no colocaste ningún pin: 0 puntos.':'Sin respuesta.');
- $('#rtext').textContent=txt+' Cargando nombre del lugar…';
- $('#btnNext').disabled=true;
- // mapa
- if(!rmap){rmap=L.map('rmap');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(rmap);rlayer=L.layerGroup().addTo(rmap)}
- rlayer.clearLayers();
- const real=L.circleMarker([loc.lat,loc.lon],{radius:10,color:'#000',fillColor:'#5fe08a',fillOpacity:1,weight:3}).bindTooltip('Lugar real',{permanent:true}).addTo(rlayer);
- const pts2=[[loc.lat,loc.lon]];
- if(g){L.circleMarker([g.lat,g.lon],{radius:10,color:'#000',fillColor:'#ff7b7b',fillOpacity:1,weight:3}).bindTooltip('Tu respuesta',{permanent:true}).addTo(rlayer);
-  L.polyline([[g.lat,g.lon],[loc.lat,loc.lon]],{color:'#ffd23f',weight:3,dashArray:'6 8'}).addTo(rlayer);pts2.push([g.lat,g.lon])}
- setTimeout(()=>{rmap.invalidateSize();rmap.fitBounds(pts2,{padding:[50,50],maxZoom:8})},50);
- $('#rh').focus();
- // nombres / racha
- let place=await revGeo(loc.lat,loc.lon,S.cfg.mode==='streak'?3:10);
- let streakOver=false;
- if(S.cfg.mode==='streak'){
-  const gp=g?await revGeo(g.lat,g.lon,3):{};
-  const ok=g&&gp.cc&&place.cc&&gp.cc===place.cc;
-  if(ok){S.streak++;txt=`¡Correcto! Era ${place.country}. Racha: ${S.streak}.`}
-  else{streakOver=true;txt=`Fallaste. Era ${place.country||'un lugar desconocido'}${gp.country?' y elegiste '+gp.country:''}. Racha final: ${S.streak}.`}
-  S.scores[S.scores.length-1]=ok?1:0;
- }
- $('#rtext').textContent=txt+(place.name?` Lugar real: ${place.name}.`:'');
- say($('#rscore').textContent+'. '+$('#rtext').textContent);
- S.lastStreakOver=streakOver;
- $('#btnNext').textContent=(streakOver||(S.cfg.mode!=='streak'&&S.i+1>=S.total))?'Ver resumen ▶':'Siguiente ▶';
- $('#btnNext').disabled=false;S.busy=false;$('#btnNext').focus();
-}
-$('#btnNext').onclick=()=>{
- if(S.lastStreakOver||(S.cfg.mode!=='streak'&&S.i+1>=S.total))return finish();
- S.i++;show('game');loadRound();
-};
-
-function finish(){
- show('final');
- const st=S.cfg.mode==='streak',total=S.scores.reduce((a,b)=>a+b,0);
- $('#ftotal').textContent=st?`Racha: ${S.streak} país${S.streak===1?'':'es'}`:`${total} / ${S.total*5000} puntos`;
- const key='best_'+S.cfg.mode+'_'+S.cfg.region+'_'+(S.cfg.mode==='streak'?0:S.total),b=+LS.get(key,0),cur=st?S.streak:total;
- $('#fbest').textContent=cur>b?'¡Nuevo récord personal en esta configuración!':`Tu récord en esta configuración: ${b}`;
- if(cur>b)LS.set(key,cur);
- $('#ftable').innerHTML=S.scores.map((p,i)=>`<tr><td>${i+1}</td><td>${S.kms[i]==null?'—':fmtKm(S.kms[i])}</td><td>${st?(p?'✔ acierto':'✘ fallo'):p}</td></tr>`).join('');
- $('#shareMsg').textContent='';
- $('#btnShare').hidden=S.locs.length===0;
- $('#fh').focus();say($('#ftotal').textContent);
-}
-$('#btnAgain').onclick=()=>startGame(Object.assign({},S.cfg,S.cfg.mode==='streak'?{rounds:5}:{}));
-$('#btnMenu').onclick=()=>show('menu');
-
-/* ---------- desafíos ---------- */
-const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
-$('#btnShare').onclick=async()=>{
- const n=S.cfg.mode==='streak'?S.locs.filter(Boolean).length-1:S.total;
- const data={r:S.cfg.region,t:S.cfg.time,m:S.cfg.mode==='streak'?'move':S.cfg.mode,l:S.locs.slice(0,Math.max(1,n)).map(l=>[l.p,l.id,+l.lat.toFixed(5),+l.lon.toFixed(5)])};
- const url=location.href.split('#')[0]+'#c='+b64(JSON.stringify(data));
- try{await navigator.clipboard.writeText(url);$('#shareMsg').textContent='Enlace copiado. Envíalo a tus amigos: jugarán los mismos lugares.'}
- catch{$('#shareMsg').textContent='Copia este enlace: '+url}
-};
-let pendingChallenge=null;
-function readChallenge(){
- const m=location.hash.match(/^#c=(.+)$/);if(!m)return;
- try{const d=JSON.parse(unb64(m[1]));
-  const locs=d.l.map(a=>({p:a[0],id:a[1],lat:a[2],lon:a[3]}));
-  if(!locs.length||!REG[d.r])return;
-  pendingChallenge={cfg:{region:d.r,rounds:locs.length,time:d.t||0,mode:d.m||'move',prov:'auto',pano:true},locs};
-  $('#challengeBanner').hidden=false;
- }catch{}
-}
-$('#btnChallenge').onclick=()=>{
- const c=pendingChallenge;
- if(c.locs.some(l=>l.p==='g')&&!gkey()){$('#gkeyMsg').textContent='Este desafío usa Google Street View: pega primero tu clave de Google Maps.';$('#alert').textContent=$('#gkeyMsg').textContent;document.querySelectorAll('details')[0].open=true;return}
- if(c.locs.some(l=>l.p==='m')&&!token()){$('#tokenMsg').textContent='Este desafío usa Mapillary: pega primero tu token gratuito (ver «Imágenes de calle gratis»).';$('#alert').textContent=$('#tokenMsg').textContent;document.querySelector('details').open=true;return}
- startGame(c.cfg,c.locs);
-};
-
-/* ---------- ajustes ---------- */
-$('#gkey').value=LS.get('gg_gkey','');
-$('#gkey').addEventListener('change',()=>{LS.set('gg_gkey',gkey());$('#gkeyMsg').textContent=gkey()?'Clave guardada en este navegador.':''});
-if($('#gkey').value)$('#gkeyMsg').textContent='Clave cargada.';
-$('#token').value=LS.get('gg_token','');
-$('#token').addEventListener('change',()=>{LS.set('gg_token',token());$('#tokenMsg').textContent=token()?'Token guardado en este navegador.':''});
-if($('#token').value)$('#tokenMsg').textContent='Token cargado.';
-function applyOpts(){document.body.classList.toggle('contrast',$('#optContrast').checked);document.body.classList.toggle('big',$('#optBig').checked);LS.set('gg_contrast',$('#optContrast').checked?1:0);LS.set('gg_big',$('#optBig').checked?1:0)}
-$('#optContrast').checked=LS.get('gg_contrast','0')==='1';$('#optBig').checked=LS.get('gg_big','0')==='1';
-function applyFix(){$('#gsv').style.filter=$('#optFix').checked?'invert(1)':'';LS.set('gg_fix',$('#optFix').checked?1:0)}
-$('#optFix').checked=LS.get('gg_fix','0')==='1';$('#optFix').onchange=applyFix;applyFix();
-$('#optContrast').onchange=$('#optBig').onchange=applyOpts;applyOpts();
-if(window.matchMedia&&matchMedia('(prefers-contrast: more)').matches&&LS.get('gg_contrast',null)===null){$('#optContrast').checked=true;applyOpts()}
-readChallenge();
-</script>
+<footer class="site-footer"><div class="wrap cols">
+ <div><strong>GeoAdivina</strong><br>Juego de geografía gratuito y de código abierto.<br>© <span data-year>2026</span> · Licencia MIT</div>
+ <nav aria-label="Pie de página"><ul>
+  <li><a href="jugar.html">Jugar</a></li><li><a href="ayuda.html">Ayuda y claves de API</a></li><li><a href="acerca.html">Acerca de, privacidad y créditos</a></li>
+ </ul></nav>
+ <p style="max-width:38ch;margin:0">Proyecto independiente. No está afiliado ni respaldado por GeoGuessr, Google ni Mapillary. Las marcas pertenecen a sus propietarios.</p>
+</div></footer>
+<script type="module" src="js/site.js"></script>
 </body>
 </html>

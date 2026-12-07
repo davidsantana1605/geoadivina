@@ -1,0 +1,14 @@
+{
+  "name": "GeoAdivina",
+  "short_name": "GeoAdivina",
+  "description": "Juego de geografía gratuito: adivina dónde estás en el mundo.",
+  "lang": "es",
+  "start_url": "./jugar.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d131b",
+  "theme_color": "#0d131b",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

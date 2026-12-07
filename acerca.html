@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Acerca de, privacidad y créditos – GeoAdivina</title>
+<meta name="description" content="Qué es GeoAdivina, qué datos usa y se guardan, licencias y créditos de terceros.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Acerca de, privacidad y créditos – GeoAdivina">
+<meta property="og:description" content="Qué es GeoAdivina, qué datos usa y se guardan, licencias y créditos de terceros.">
+<meta property="og:image" content="assets/icon.svg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/base.css">
+
+</head>
+<body data-page="acerca">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="alert" class="sr-only" role="alert"></div>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34"> GeoAdivina</a>
+ <button class="nav-toggle" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+ <nav class="nav" id="nav" aria-label="Principal">
+  <a href="./" data-page="inicio">Inicio</a>
+  <a href="jugar.html" data-page="jugar">Jugar</a>
+  <a href="ayuda.html" data-page="ayuda">Ayuda</a>
+  <a href="acerca.html" data-page="acerca">Acerca de</a>
+  <span class="tools" role="group" aria-label="Opciones de accesibilidad">
+   <button type="button" data-pref="contrast" aria-pressed="false">Alto contraste</button>
+   <button type="button" data-pref="big" aria-pressed="false">Texto grande</button>
+  </span>
+ </nav>
+</div></header>
+
+<main id="main" class="page"><div class="wrap prose">
+ <h1>Acerca de GeoAdivina</h1>
+ <p>GeoAdivina es un juego de geografía de código abierto inspirado en los juegos de adivinar ubicaciones. Es un proyecto independiente, hecho para jugar con amigos y familia, sin suscripciones ni cuentas.</p>
+ <ul class="toc"><li><a href="#privacidad">Privacidad</a></li><li><a href="#terceros">Servicios de terceros</a></li><li><a href="#licencias">Licencias y créditos</a></li><li><a href="#legal">Aviso legal</a></li></ul>
+
+ <h2 id="privacidad">Privacidad</h2>
+ <ul>
+  <li><strong>No hay servidor propio, cuentas ni analítica.</strong> No recopilamos datos personales.</li>
+  <li>Tus <strong>claves de API, preferencias y récords</strong> se guardan únicamente en el almacenamiento local de tu navegador. Puedes borrarlos desde los ajustes del navegador.</li>
+  <li>Los <strong>enlaces de desafío</strong> contienen los lugares de la partida en la parte «#» de la URL, que el navegador no envía a ningún servidor.</li>
+  <li>Tu navegador sí contacta con los servicios de terceros que se listan abajo; consulta sus políticas de privacidad.</li>
+ </ul>
+
+ <h2 id="terceros">Servicios de terceros</h2>
+ <table>
+  <thead><tr><th>Servicio</th><th>Para qué se usa</th></tr></thead>
+  <tbody>
+   <tr><td>Google Maps Platform (Street View)</td><td>Imágenes de calle, solo si pegas tu clave.</td></tr>
+   <tr><td>Mapillary</td><td>Imágenes de calle colaborativas, solo si pegas tu token.</td></tr>
+   <tr><td>Wikimedia Commons</td><td>Fotos geolocalizadas de respaldo.</td></tr>
+   <tr><td>OpenStreetMap (teselas) y Nominatim</td><td>Mapa de respuesta, nombres de lugares y búsqueda.</td></tr>
+   <tr><td>unpkg.com</td><td>Entrega de las librerías Leaflet y Mapillary JS.</td></tr>
+  </tbody>
+ </table>
+
+ <h2 id="licencias">Licencias y créditos</h2>
+ <ul>
+  <li>Código de GeoAdivina: licencia MIT.</li>
+  <li>Mapas © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL).</li>
+  <li><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2-Clause) para los mapas interactivos.</li>
+  <li><a href="https://www.mapillary.com" target="_blank" rel="noopener">Mapillary</a>: imágenes CC BY-SA 4.0 de sus colaboradores; visor Mapillary JS (MIT).</li>
+  <li>Fotos de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>: cada archivo tiene su propia licencia libre y su autor.</li>
+  <li>Imágenes de Street View © Google. Se muestran con el visor oficial y su atribución.</li>
+ </ul>
+
+ <h2 id="legal">Aviso legal</h2>
+ <p>GeoAdivina no está afiliado, patrocinado ni respaldado por GeoGuessr, Google o Mapillary. «GeoGuessr», «Google», «Google Maps» y «Street View» son marcas de sus respectivos propietarios. Quien use Google Street View lo hace con su propia clave y bajo los <a href="https://cloud.google.com/maps-platform/terms" target="_blank" rel="noopener">Términos de Google Maps Platform</a>, de los que es responsable.</p>
+</div></main>
+<footer class="site-footer"><div class="wrap cols">
+ <div><strong>GeoAdivina</strong><br>Juego de geografía gratuito y de código abierto.<br>© <span data-year>2026</span> · Licencia MIT</div>
+ <nav aria-label="Pie de página"><ul>
+  <li><a href="jugar.html">Jugar</a></li><li><a href="ayuda.html">Ayuda y claves de API</a></li><li><a href="acerca.html">Acerca de, privacidad y créditos</a></li>
+ </ul></nav>
+ <p style="max-width:38ch;margin:0">Proyecto independiente. No está afiliado ni respaldado por GeoGuessr, Google ni Mapillary. Las marcas pertenecen a sus propietarios.</p>
+</div></footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

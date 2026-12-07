@@ -1,0 +1,31 @@
+name: Comprobaciones
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sintaxis de los módulos JS
+        run: |
+          for f in $(find js sw.js -name '*.js'); do
+            node --input-type=module --check < "$f" || { echo "Error de sintaxis en $f"; exit 1; }
+          done
+      - name: Manifiesto válido
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+      - name: Todo lo que precachea sw.js existe
+        run: |
+          node -e "
+          const fs=require('fs');
+          const src=fs.readFileSync('sw.js','utf8');
+          const list=eval(src.match(/const SHELL = (\[[\s\S]*?\]);/)[1]);
+          const missing=list.filter(p=>p!=='./'&&!fs.existsSync(p));
+          if(missing.length){console.error('Faltan:',missing);process.exit(1)}
+          console.log('SHELL ok:',list.length,'archivos')"

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#0d131b">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Jugar – GeoAdivina</title>
+<meta name="description" content="Configura y empieza una partida de GeoAdivina: zona, modo, tiempo y fuente de imágenes.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jugar – GeoAdivina">
+<meta property="og:description" content="Configura y empieza una partida de GeoAdivina: zona, modo, tiempo y fuente de imágenes.">
+<meta property="og:image" content="assets/icon.svg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body data-page="jugar">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<div id="alert" class="sr-only" role="alert"></div>
+
+<div id="site">
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34"> GeoAdivina</a>
+ <button class="nav-toggle" aria-expanded="false" aria-controls="nav">☰ Menú</button>
+ <nav class="nav" id="nav" aria-label="Principal">
+  <a href="./" data-page="inicio">Inicio</a>
+  <a href="jugar.html" data-page="jugar">Jugar</a>
+  <a href="ayuda.html" data-page="ayuda">Ayuda</a>
+  <a href="acerca.html" data-page="acerca">Acerca de</a>
+  <span class="tools" role="group" aria-label="Opciones de accesibilidad">
+   <button type="button" data-pref="contrast" aria-pressed="false">Alto contraste</button>
+   <button type="button" data-pref="big" aria-pressed="false">Texto grande</button>
+  </span>
+ </nav>
+</div></header>
+
+<main id="main" class="page"><div class="wrap">
+
+ <section id="setup">
+  <h1>Jugar</h1>
+  <p class="muted">Te dejamos en un lugar del mundo: explora y adivina dónde estás.</p>
+
+  <div id="challengeBanner" class="banner" hidden>
+   <strong>Te han enviado un desafío.</strong> Jugarás los mismos lugares que tu amigo/a.
+   <div style="margin-top:.6rem"><button class="primary" id="btnChallenge" type="button">Aceptar desafío</button></div>
+  </div>
+
+  <form id="cfgForm" class="card" aria-labelledby="cfgTitle">
+   <h2 id="cfgTitle">Configurar partida</h2>
+   <div class="grid">
+    <label>Zona del mundo
+     <select name="region">
+      <option value="mundo">Todo el mundo</option><option value="eu">Europa</option><option value="es">España</option>
+      <option value="na">Norteamérica y Centroamérica</option><option value="sa">Sudamérica</option>
+      <option value="as">Asia</option><option value="af">África</option><option value="oc">Oceanía</option>
+     </select></label>
+    <label>Rondas
+     <select name="rounds"><option>3</option><option selected>5</option><option>10</option></select></label>
+    <label>Tiempo por ronda
+     <select name="time"><option value="0">Sin límite</option><option value="30">30 s</option><option value="60">1 min</option><option value="120" selected>2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
+   </div>
+   <fieldset><legend>Modo de juego</legend>
+    <label class="opt"><input type="radio" name="mode" value="move" checked><span><b>Con movimiento</b> – puedes avanzar, girar y hacer zoom.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="nomove"><span><b>Sin movimiento</b> – solo giras y haces zoom.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="nmpz"><span><b>Sin mover, girar ni zoom (NMPZ)</b> – una sola vista fija.</span></label>
+    <label class="opt"><input type="radio" name="mode" value="streak"><span><b>Racha de países</b> – sin límite de rondas; sigues mientras aciertes el país.</span></label>
+   </fieldset>
+   <fieldset><legend>Fuente de imágenes</legend>
+    <label class="opt"><input type="radio" name="prov" value="auto" checked><span><b>Automática</b> – Google si hay clave; si no Mapillary; si no, fotos de Wikimedia Commons.</span></label>
+    <label class="opt"><input type="radio" name="prov" value="e"><span>Google Street View · <b>Embed</b> (sin costo; admite «con movimiento» y NMPZ)</span></label>
+    <label class="opt"><input type="radio" name="prov" value="g"><span>Google Street View · <b>API JavaScript</b> (admite todos los modos; requiere facturación activa)</span></label>
+    <label class="opt"><input type="radio" name="prov" value="m"><span>Solo Mapillary</span></label>
+    <label class="opt"><input type="radio" name="prov" value="c"><span>Solo Wikimedia Commons (fotos, sin clave)</span></label>
+    <label class="opt"><input type="checkbox" name="pano" checked><span>Mapillary: solo panorámicas 360°</span></label>
+   </fieldset>
+   <p id="formMsg" class="hint" role="status"></p>
+   <button class="primary big-btn" type="submit">▶ Empezar partida</button>
+  </form>
+
+  <details class="card" id="keysPanel">
+   <summary>Claves y ajustes de imágenes (Google, Mapillary)</summary>
+   <h3 style="margin-top:1rem">Google Street View</h3>
+   <p class="hint">Usa tu propia clave de la API «Maps JavaScript». Se guarda solo en este navegador. <a href="ayuda.html#google">Guía paso a paso</a>.</p>
+   <label>Clave de Google Maps <input type="password" id="gkey" autocomplete="off" placeholder="AIza..."></label>
+   <p style="margin:.6rem 0"><button type="button" id="testGoogle">Probar clave (API JavaScript)</button></p>
+   <p class="hint" id="gkeyMsg" role="status"></p>
+   <h3 style="margin-top:1.5rem">Mapillary</h3>
+   <p class="hint">Token gratuito. <a href="ayuda.html#mapillary">Cómo conseguirlo</a>.</p>
+   <label>Token de Mapillary <input type="password" id="mlytoken" autocomplete="off" placeholder="MLY|..."></label>
+   <p class="hint" id="mlyMsg" role="status"></p>
+  </details>
+
+  <details class="card">
+   <summary>Atajos de teclado</summary>
+   <ul>
+    <li><b>Tab</b>: moverte entre controles. En el mapa, flechas para desplazar y <b>+ / −</b> para zoom.</li>
+    <li><b>P</b>: pin en el centro del mapa visible. <b>M</b>: agrandar o reducir el mapa. <b>Esc</b>: reducir.</li>
+    <li>También puedes <b>escribir un lugar</b> bajo el mapa para colocar el pin ahí.</li>
+   </ul>
+  </details>
+ </section>
+
+ <section id="result" hidden>
+  <h2 id="rh" tabindex="-1">Resultado</h2>
+  <p class="big-score" id="rscore"></p>
+  <p id="rtext"></p>
+  <div id="rmap" role="img" aria-label="Mapa con tu respuesta y el lugar real"></div>
+  <button class="primary big-btn" id="btnNext" type="button">Siguiente ▶</button>
+ </section>
+
+ <section id="final" hidden>
+  <h2 id="fh" tabindex="-1">Partida terminada</h2>
+  <p class="big-score" id="ftotal"></p>
+  <p id="fbest" class="hint"></p>
+  <table><caption class="sr-only">Resumen por rondas</caption><thead><tr><th>Ronda</th><th>Distancia</th><th>Puntos</th></tr></thead><tbody id="ftable"></tbody></table>
+  <div class="actions">
+   <button class="primary" id="btnAgain" type="button">Jugar otra vez</button>
+   <button id="btnShare" type="button">🔗 Copiar enlace del desafío</button>
+   <button id="btnMenu" type="button">Menú</button>
+  </div>
+  <p class="hint" id="shareMsg" role="status"></p>
+ </section>
+
+</div></main>
+<footer class="site-footer"><div class="wrap cols">
+ <div><strong>GeoAdivina</strong><br>Juego de geografía gratuito y de código abierto.<br>© <span data-year>2026</span> · Licencia MIT</div>
+ <nav aria-label="Pie de página"><ul>
+  <li><a href="jugar.html">Jugar</a></li><li><a href="ayuda.html">Ayuda y claves de API</a></li><li><a href="acerca.html">Acerca de, privacidad y créditos</a></li>
+ </ul></nav>
+ <p style="max-width:38ch;margin:0">Proyecto independiente. No está afiliado ni respaldado por GeoGuessr, Google ni Mapillary. Las marcas pertenecen a sus propietarios.</p>
+</div></footer>
+
+</div>
+
+<section id="game" hidden aria-label="Partida">
+ <div id="view">
+  <div id="mly" hidden></div>
+  <div id="gsv" hidden></div>
+  <div id="egsv" hidden><iframe id="egsvFrame" title="Street View del lugar a adivinar" allow="accelerometer; gyroscope" referrerpolicy="origin-when-cross-origin"></iframe></div>
+  <div id="gblock" hidden></div>
+  <div id="img" hidden><img id="photo" alt="Foto del lugar que debes adivinar. No incluye texto de ubicación."></div>
+ </div>
+ <div id="hud">
+  <span class="pill" id="hRound"></span><span class="pill" id="hTime"></span><span class="pill" id="hScore"></span>
+  <button id="btnZoom" type="button" hidden aria-pressed="false">🔍 Ampliar foto</button>
+  <button id="btnQuit" type="button">✕ Salir</button>
+ </div>
+ <div id="gameError" class="game-error" role="alert" hidden>
+  <p><strong>Google Maps no puede cargarse correctamente.</strong></p>
+  <p id="gameErrorText"></p>
+  <p class="hint">Mientras no lo arregles, Google muestra las imágenes en negativo y con la marca «For development purposes only».</p>
+  <button id="btnErrorBack" type="button" class="primary">Volver y revisar la clave</button>
+ </div>
+ <div id="miniwrap">
+  <div id="mini" aria-label="Mapa para colocar tu respuesta. Flechas para desplazar, más y menos para zoom."></div>
+  <div id="place"><input type="search" id="placeIn" placeholder="Escribe un lugar…" aria-label="Buscar lugar para colocar el pin"><button id="btnPlace" type="button">Ir</button></div>
+  <div class="mrow">
+   <button id="btnCenter" type="button" title="Atajo: P">📍 Pin en el centro</button>
+   <button id="btnBig" type="button" aria-expanded="false" title="Atajo: M">⤢ Agrandar</button>
+  </div>
+  <div class="mrow"><button class="primary" id="btnGuess" type="button" disabled>Confirmar respuesta</button></div>
+ </div>
+ <div id="loading" role="status"><p id="loadMsg">Buscando un lugar…</p><button id="btnCancel" type="button">Cancelar</button></div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
