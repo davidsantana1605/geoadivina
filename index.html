@@ -142,6 +142,7 @@ th,td{border-bottom:1px solid var(--line);padding:.4rem;text-align:left}
    <summary><b>Accesibilidad y ayuda</b></summary>
    <label class="opt"><input type="checkbox" id="optContrast"><span>Alto contraste</span></label>
    <label class="opt"><input type="checkbox" id="optBig"><span>Texto grande</span></label>
+   <label class="opt"><input type="checkbox" id="optFix"><span>Corregir colores invertidos en Street View (actívalo solo si ves la imagen en negativo)</span></label>
    <h3>Teclado</h3>
    <ul>
     <li><b>Tab</b>: moverte entre controles. En el mapa, flechas para desplazar y <b>+ / −</b> para zoom.</li>
@@ -520,6 +521,8 @@ $('#token').addEventListener('change',()=>{LS.set('gg_token',token());$('#tokenM
 if($('#token').value)$('#tokenMsg').textContent='Token cargado.';
 function applyOpts(){document.body.classList.toggle('contrast',$('#optContrast').checked);document.body.classList.toggle('big',$('#optBig').checked);LS.set('gg_contrast',$('#optContrast').checked?1:0);LS.set('gg_big',$('#optBig').checked?1:0)}
 $('#optContrast').checked=LS.get('gg_contrast','0')==='1';$('#optBig').checked=LS.get('gg_big','0')==='1';
+function applyFix(){$('#gsv').style.filter=$('#optFix').checked?'invert(1)':'';LS.set('gg_fix',$('#optFix').checked?1:0)}
+$('#optFix').checked=LS.get('gg_fix','0')==='1';$('#optFix').onchange=applyFix;applyFix();
 $('#optContrast').onchange=$('#optBig').onchange=applyOpts;applyOpts();
 if(window.matchMedia&&matchMedia('(prefers-contrast: more)').matches&&LS.get('gg_contrast',null)===null){$('#optContrast').checked=true;applyOpts()}
 readChallenge();
