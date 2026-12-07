@@ -1,7 +1,7 @@
 import { $, alertMsg, setText } from './lib/dom.js';
-import { sleep } from './lib/net.js';
 import { settings } from './lib/settings.js';
 import { PROVIDERS } from './providers/index.js';
+import { testKey } from './providers/googleEmbed.js';
 import { setGoogleErrorHandler } from './providers/google.js';
 import { startGame, abandon, submitGuess, nextRound } from './game/engine.js';
 import { bindMinimap } from './game/minimap.js';
@@ -10,9 +10,7 @@ import { showScreen } from './game/screens.js';
 import { S } from './game/state.js';
 
 /* ---------- claves ---------- */
-let googleError = '';
 setGoogleErrorHandler((msg) => {
-  googleError = msg;
   setText('#gkeyMsg', `⚠ ${msg}`);
   alertMsg(msg);
   if (!$('#game').hidden) {
@@ -34,18 +32,11 @@ bindKey('#gkey', '#gkeyMsg', () => settings.googleKey, (v) => (settings.googleKe
 bindKey('#mlytoken', '#mlyMsg', () => settings.mapillaryToken, (v) => (settings.mapillaryToken = v), 'Token');
 
 $('#testGoogle').addEventListener('click', async () => {
-  const msg = $('#gkeyMsg');
   if (!settings.googleKey) return setText('#gkeyMsg', 'Primero pega tu clave.');
-  msg.textContent = 'Probando la clave…';
-  googleError = '';
-  try {
-    const loc = await PROVIDERS.g.find({ lat: 40.42, lon: -3.7 });
-    await sleep(2000); // Google avisa de errores de clave con un pequeño retraso
-    if (googleError) return;
-    msg.textContent = loc ? '✔ La clave funciona y hay cobertura de Street View.' : 'La clave cargó, pero no se encontró cobertura en la prueba. Reintenta.';
-  } catch (e) {
-    msg.textContent = `⚠ ${e.message}`;
-  }
+  setText('#gkeyMsg', 'Probando la clave…');
+  const res = await testKey();
+  setText('#gkeyMsg', res.msg);
+  if (!res.ok) alertMsg(res.msg);
 });
 
 /* ---------- configuración de partida ---------- */

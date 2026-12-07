@@ -49,7 +49,7 @@
  <p>GeoAdivina usa la API oficial de Google. Cada persona (o el grupo) emplea una clave propia; <strong>nada se envía a ningún servidor nuestro</strong>. Google exige una cuenta de facturación con tarjeta para emitir la clave, aunque ofrece uso mensual gratuito que suele cubrir a un grupo privado. Consulta los límites vigentes en la página de precios de Google Maps Platform y pon una alerta de presupuesto.</p>
  <ol>
   <li>Entra en <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, crea un proyecto y <strong>vincula una cuenta de facturación</strong>.</li>
-  <li>En «APIs y servicios → Biblioteca» habilita <strong>Maps Embed API</strong> (modo «Embed», la que Google documenta como sin costo y de uso ilimitado) y <strong>Street View Static API</strong> (solo sus metadatos, que sirven para comprobar cobertura). Para el modo «API JavaScript» habilita además <strong>Maps JavaScript API</strong>.</li>
+  <li>En «APIs y servicios → Biblioteca» habilita <strong>Maps Embed API</strong> (la que Google documenta como sin costo y de uso ilimitado) y <strong>Street View Static API</strong> (solo se usan sus metadatos, gratuitos, para comprobar que hay cobertura). <em>Opcional:</em> <strong>Maps JavaScript API</strong>, solo si quieres el modo «sin movimiento».</li>
   <li>En «Credenciales» crea una <strong>clave de API</strong>.</li>
   <li>Restríngela: <em>Restricciones de aplicaciones → Sitios web</em> y añade <code>https://TU-USUARIO.github.io/*</code>; <em>Restricciones de API</em> → solo las APIs que habilitaste arriba.</li>
   <li>En <a href="jugar.html">Jugar → Claves y ajustes</a> pega la clave y pulsa <strong>Probar clave</strong>.</li>

@@ -3,6 +3,19 @@ import { settings } from '../lib/settings.js';
 import { getJSON } from '../lib/net.js';
 import { jitter } from '../lib/geo.js';
 
+/** Comprueba la clave con una consulta de metadatos de Street View (gratuita). */
+export async function testKey() {
+  const key = encodeURIComponent(settings.googleKey);
+  try {
+    const meta = await getJSON(`https://maps.googleapis.com/maps/api/streetview/metadata?location=40.4168,-3.7038&radius=500&source=outdoor&key=${key}`);
+    if (meta.status === 'OK') return { ok: true, msg: '✔ La clave es válida y hay cobertura de Street View. (Maps Embed API se confirma al jugar: si ves un error de Google en el iframe, revisa que esté habilitada y que la restricción incluya este sitio.)' };
+    if (meta.status === 'REQUEST_DENIED') return { ok: false, msg: `Google denegó la solicitud: ${meta.error_message || 'revisa que «Street View Static API» esté habilitada y la restricción de la clave.'}` };
+    return { ok: false, msg: `Respuesta inesperada de Google: ${meta.status}.` };
+  } catch {
+    return { ok: false, msg: 'No se pudo contactar con Google. Revisa tu conexión.' };
+  }
+}
+
 /**
  * Google Street View mediante la Maps Embed API (iframe).
  * Google documenta esta API como "sin costo y con uso ilimitado"; solo necesita una clave.
